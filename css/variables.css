@@ -1,0 +1,58 @@
+:root {
+  /* 主色调 - 温暖蓝绿 */
+  --primary: #4A9B8E;
+  --primary-light: #E8F5F1;
+  --primary-dark: #357A6E;
+  --primary-hover: #3D8A7E;
+
+  /* 强调色 - 柔和橙 */
+  --accent: #F0A868;
+  --accent-light: #FFF3E6;
+
+  /* 状态色 */
+  --success: #6BBF8A;
+  --success-light: #E8F8EE;
+  --warning: #F5D76E;
+  --warning-light: #FFF9E6;
+  --danger: #E88B8B;
+  --danger-light: #FDECEC;
+  --info: #6BA3D6;
+  --info-light: #E8F0FA;
+
+  /* 背景色 */
+  --bg: #FDF8F3;
+  --card-bg: #FFFFFF;
+
+  /* 文字色 */
+  --text: #2C3E50;
+  --text-secondary: #7F8C8D;
+  --text-light: #BDC3C7;
+
+  /* 边框和阴影 */
+  --border: #E0E0E0;
+  --border-light: #F0F0F0;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.12);
+
+  /* 圆角 */
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-lg: 16px;
+
+  /* 字体 */
+  --font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+
+  /* 间距 */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+
+  /* 导航高度 */
+  --header-height: 56px;
+  --tab-height: 48px;
+
+  /* 动画 */
+  --transition: all 0.25s ease;
+}

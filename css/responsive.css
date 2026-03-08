@@ -1,0 +1,129 @@
+@media (max-width: 768px) {
+  .app-header {
+    padding: 0 var(--spacing-md);
+  }
+
+  .app-header .logo {
+    font-size: 1rem;
+  }
+
+  .tab-btn {
+    padding: 0 var(--spacing-sm);
+    font-size: 0.8rem;
+    gap: 4px;
+  }
+
+  .tab-btn .tab-label {
+    display: inline;
+  }
+
+  .main-content {
+    padding: var(--spacing-md);
+  }
+
+  .card {
+    padding: var(--spacing-md);
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .radio-group {
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+
+  .btn-group {
+    flex-direction: column;
+  }
+
+  .btn-group .btn {
+    width: 100%;
+  }
+
+  .filter-bar {
+    flex-direction: column;
+  }
+
+  .filter-bar .form-input,
+  .filter-bar .form-select {
+    width: 100%;
+  }
+
+  .modal-box {
+    margin: var(--spacing-md);
+  }
+
+  .result-content {
+    padding: var(--spacing-md);
+    font-size: 0.9rem;
+  }
+
+  .record-card {
+    flex-wrap: wrap;
+  }
+
+  .record-actions {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    margin-top: var(--spacing-sm);
+  }
+
+  .sub-tabs {
+    font-size: 0.8rem;
+  }
+
+  .sub-tab-btn {
+    padding: 6px 10px;
+    font-size: 0.8rem;
+  }
+
+  #toast-container {
+    right: var(--spacing-sm);
+    left: var(--spacing-sm);
+  }
+
+  .toast {
+    max-width: 100%;
+  }
+
+  .position-item {
+    flex-wrap: wrap;
+  }
+
+  .position-item .position-name {
+    flex: 1 1 100%;
+  }
+
+  .position-item .position-count {
+    width: 60px;
+  }
+
+  .position-item .position-gender {
+    flex: 1;
+  }
+
+  .position-labels {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  html {
+    font-size: 15px;
+  }
+
+  .tab-btn .tab-label {
+    display: none;
+  }
+
+  .tab-btn .tab-icon {
+    font-size: 1.3rem;
+  }
+
+  .tab-btn {
+    gap: 0;
+  }
+}

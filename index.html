@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>家校沟通助手</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏫</text></svg>">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- ========== Header ========== -->
+  <header class="app-header">
+    <div class="logo">
+      <span class="logo-icon">🏫</span>
+      <span>家校沟通助手</span>
+    </div>
+    <div class="api-status" id="apiStatus">
+      <span class="api-status-dot" id="apiStatusDot"></span>
+      <span id="apiStatusText">未配置</span>
+    </div>
+  </header>
+
+  <!-- ========== Tab Navigation ========== -->
+  <nav class="tab-nav">
+    <button class="tab-btn active" data-tab="communication">
+      <span class="tab-icon">📝</span>
+      <span class="tab-label">家校沟通</span>
+    </button>
+    <button class="tab-btn" data-tab="duty">
+      <span class="tab-icon">📋</span>
+      <span class="tab-label">值日表</span>
+    </button>
+    <button class="tab-btn" data-tab="performance">
+      <span class="tab-icon">⭐</span>
+      <span class="tab-label">学生表现</span>
+    </button>
+    <button class="tab-btn" data-tab="settings">
+      <span class="tab-icon">⚙️</span>
+      <span class="tab-label">设置</span>
+    </button>
+  </nav>
+
+  <!-- ========== Main Content ========== -->
+  <main class="main-content">
+
+    <!-- ===== Tab 1: 家校沟通 ===== -->
+    <section class="tab-section active" id="tab-communication">
+      <div class="section-header">
+        <h2>📝 家校沟通助手</h2>
+        <p>根据家长消息，智能生成专业、温暖的回复</p>
+      </div>
+
+      <div class="card">
+        <form id="commForm">
+          <div class="form-group">
+            <label class="form-label">家长消息 <span class="required">*</span></label>
+            <textarea class="form-textarea" id="parentMessage" placeholder="请粘贴或输入家长发送的消息内容..." rows="4"></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">学生姓名 <span class="required">*</span></label>
+              <input type="text" class="form-input" id="commStudentName" placeholder="如：小明" list="studentNameList">
+              <datalist id="studentNameList"></datalist>
+            </div>
+            <div class="form-group">
+              <label class="form-label">学生学号</label>
+              <input type="text" class="form-input" id="commStudentId" placeholder="如：15">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">班级情况</label>
+            <input type="text" class="form-input" id="commClassInfo" placeholder="如：三年级2班，共40人">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">问题性质</label>
+            <div class="radio-group">
+              <label class="radio-label">
+                <input type="radio" name="issueType" value="学习" checked>
+                <span class="radio-text">📚 学习</span>
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="issueType" value="行为">
+                <span class="radio-text">🙋 行为</span>
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="issueType" value="生活">
+                <span class="radio-text">🏠 生活</span>
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="issueType" value="人际">
+                <span class="radio-text">🤝 人际</span>
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="issueType" value="其他">
+                <span class="radio-text">💬 其他</span>
+              </label>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-block" id="commSubmitBtn">
+            ✨ 生成回复
+          </button>
+        </form>
+      </div>
+
+      <!-- Loading -->
+      <div class="loading" id="commLoading">
+        <div class="loading-dots">
+          <span></span><span></span><span></span>
+        </div>
+        <p class="loading-text">AI 正在生成回复，请稍候...</p>
+      </div>
+
+      <!-- Result -->
+      <div class="result-box" id="commResult">
+        <div class="card">
+          <div class="card-title"><span class="icon">💬</span> 生成回复</div>
+          <div class="result-content" id="commResultContent"></div>
+          <div class="result-actions">
+            <button class="btn btn-primary btn-sm" id="commCopyBtn">📋 复制到剪贴板</button>
+            <button class="btn btn-secondary btn-sm" id="commRegenerateBtn">🔄 重新生成</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Tab 2: 值日表 ===== -->
+    <section class="tab-section" id="tab-duty">
+      <div class="section-header">
+        <h2>📋 值日表生成器</h2>
+        <p>智能生成公平合理的班级值日安排</p>
+      </div>
+
+      <div class="card">
+        <form id="dutyForm">
+          <div class="form-group">
+            <label class="form-label">学生名单 <span class="required">*</span></label>
+            <div class="btn-group" style="margin-bottom: 8px;">
+              <button type="button" class="btn btn-secondary btn-sm" id="importExcelBtn">📂 从Excel导入</button>
+              <input type="file" id="excelFileInput" accept=".xls,.xlsx" style="display: none;">
+            </div>
+            <textarea class="form-textarea" id="dutyStudentList" placeholder="每行输入一个学生，格式：学号 姓名 性别&#10;例如：&#10;1 王小明 男&#10;2 李小红 女&#10;3 张强 男" rows="6"></textarea>
+            <div class="form-hint">支持格式：「学号 姓名 男/女」，每行一个；从 Excel 导入会自动识别性别</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">值日岗位 <span class="required">*</span></label>
+            <div class="position-labels">
+              <span>岗位名称</span>
+              <span>人数</span>
+              <span>性别</span>
+              <span></span>
+            </div>
+            <div class="position-list" id="positionList">
+              <div class="position-item">
+                <input type="text" class="form-input position-name" value="讲台" placeholder="岗位名称">
+                <input type="number" class="form-input position-count" value="1" min="1" max="10" title="人数">
+                <select class="form-select position-gender" title="性别要求">
+                  <option value="">不限</option>
+                  <option value="男">男生</option>
+                  <option value="女" selected>女生</option>
+                </select>
+                <button type="button" class="btn-remove" title="删除">&times;</button>
+              </div>
+              <div class="position-item">
+                <input type="text" class="form-input position-name" value="黑板" placeholder="岗位名称">
+                <input type="number" class="form-input position-count" value="1" min="1" max="10" title="人数">
+                <select class="form-select position-gender" title="性别要求">
+                  <option value="">不限</option>
+                  <option value="男">男生</option>
+                  <option value="女" selected>女生</option>
+                </select>
+                <button type="button" class="btn-remove" title="删除">&times;</button>
+              </div>
+              <div class="position-item">
+                <input type="text" class="form-input position-name" value="地面" placeholder="岗位名称">
+                <input type="number" class="form-input position-count" value="3" min="1" max="10" title="人数">
+                <select class="form-select position-gender" title="性别要求">
+                  <option value="">不限</option>
+                  <option value="男" selected>男生</option>
+                  <option value="女">女生</option>
+                </select>
+                <button type="button" class="btn-remove" title="删除">&times;</button>
+              </div>
+              <div class="position-item">
+                <input type="text" class="form-input position-name" value="窗户" placeholder="岗位名称">
+                <input type="number" class="form-input position-count" value="1" min="1" max="10" title="人数">
+                <select class="form-select position-gender" title="性别要求">
+                  <option value="">不限</option>
+                  <option value="男">男生</option>
+                  <option value="女">女生</option>
+                </select>
+                <button type="button" class="btn-remove" title="删除">&times;</button>
+              </div>
+              <div class="position-item">
+                <input type="text" class="form-input position-name" value="垃圾桶" placeholder="岗位名称">
+                <input type="number" class="form-input position-count" value="1" min="1" max="10" title="人数">
+                <select class="form-select position-gender" title="性别要求">
+                  <option value="">不限</option>
+                  <option value="男">男生</option>
+                  <option value="女">女生</option>
+                </select>
+                <button type="button" class="btn-remove" title="删除">&times;</button>
+              </div>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="addPositionBtn" style="margin-top: 8px;">
+              + 添加岗位
+            </button>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">生成周数</label>
+              <input type="number" class="form-input" id="dutyWeeks" value="4" min="1" max="20">
+            </div>
+            <div class="form-group">
+              <label class="form-label">起始日期</label>
+              <input type="date" class="form-input" id="dutyStartDate">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">特殊要求</label>
+            <textarea class="form-textarea" id="dutySpecialReqs" placeholder="如：张强视力不好，不安排黑板&#10;每条要求一行" rows="3"></textarea>
+            <div class="form-hint">支持格式：「XXX不安排YYY」「XXX不做YYY」</div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-block">
+            📋 生成值日表
+          </button>
+        </form>
+      </div>
+
+      <!-- Result -->
+      <div class="result-box" id="dutyResult">
+        <div class="card">
+          <div class="card-title"><span class="icon">📋</span> 值日安排表</div>
+          <div id="dutyResultContent"></div>
+          <div class="result-actions">
+            <button class="btn btn-primary btn-sm" id="dutyCopyBtn">📋 复制文本</button>
+            <button class="btn btn-secondary btn-sm" id="dutyRegenerateBtn">🔄 重新生成</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Tab 3: 学生表现 ===== -->
+    <section class="tab-section" id="tab-performance">
+      <div class="section-header">
+        <h2>⭐ 学生表现记忆库</h2>
+        <p>记录日常表现，期末生成个性化评语</p>
+      </div>
+
+      <!-- Sub Tabs -->
+      <div class="sub-tabs">
+        <button class="sub-tab-btn active" data-subtab="record">📝 记录表现</button>
+        <button class="sub-tab-btn" data-subtab="review">📖 查看与评语</button>
+      </div>
+
+      <!-- Sub Panel A: Record -->
+      <div class="sub-section active" id="subtab-record">
+        <div class="card">
+          <form id="recordForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">学生姓名 <span class="required">*</span></label>
+                <input type="text" class="form-input" id="recordStudentName" placeholder="输入姓名" list="recordStudentNameList">
+                <datalist id="recordStudentNameList"></datalist>
+              </div>
+              <div class="form-group">
+                <label class="form-label">学号</label>
+                <input type="text" class="form-input" id="recordStudentId" placeholder="学号">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">日期</label>
+              <input type="date" class="form-input" id="recordDate">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">事件描述 <span class="required">*</span></label>
+              <textarea class="form-textarea" id="recordDescription" placeholder="请客观描述学生表现事件..." rows="3"></textarea>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">事件性质</label>
+              <div class="radio-group">
+                <label class="radio-label">
+                  <input type="radio" name="recordNature" value="积极" checked>
+                  <span class="radio-text">✅ 积极</span>
+                </label>
+                <label class="radio-label">
+                  <input type="radio" name="recordNature" value="需改进">
+                  <span class="radio-text">⚠️ 需改进</span>
+                </label>
+                <label class="radio-label">
+                  <input type="radio" name="recordNature" value="中性">
+                  <span class="radio-text">ℹ️ 中性</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">相关情境</label>
+              <select class="form-select" id="recordContext">
+                <option value="课堂">课堂</option>
+                <option value="课间">课间</option>
+                <option value="活动">活动</option>
+                <option value="作业">作业</option>
+                <option value="劳动">劳动</option>
+                <option value="其他">其他</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg btn-block">
+              ✅ 保存记录
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Sub Panel B: Review -->
+      <div class="sub-section" id="subtab-review">
+        <!-- Search & Filter -->
+        <div class="card">
+          <div class="search-bar">
+            <span class="search-icon">🔍</span>
+            <input type="text" class="form-input" id="reviewSearch" placeholder="搜索学生姓名或学号...">
+          </div>
+          <div class="filter-bar">
+            <input type="date" class="form-input" id="filterDateFrom" placeholder="开始日期">
+            <input type="date" class="form-input" id="filterDateTo" placeholder="结束日期">
+            <select class="form-select" id="filterNature">
+              <option value="">全部性质</option>
+              <option value="积极">✅ 积极</option>
+              <option value="需改进">⚠️ 需改进</option>
+              <option value="中性">ℹ️ 中性</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Records List -->
+        <div id="recordsList">
+          <div class="empty-state">
+            <div class="empty-icon">📝</div>
+            <p>暂无表现记录，请先在"记录表现"中添加</p>
+          </div>
+        </div>
+
+        <!-- Generate Review -->
+        <div class="card" id="reviewGenCard" style="display: none;">
+          <div class="card-title"><span class="icon">📝</span> 生成期末评语</div>
+          <div class="form-group">
+            <label class="form-label">选择学生</label>
+            <select class="form-select" id="reviewStudentSelect">
+              <option value="">请选择学生</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">学期</label>
+            <input type="text" class="form-input" id="reviewSemester" placeholder="如：2025-2026学年第一学期">
+          </div>
+          <button type="button" class="btn btn-primary btn-block" id="generateReviewBtn">
+            ✨ 生成期末评语
+          </button>
+
+          <!-- Loading -->
+          <div class="loading" id="reviewLoading">
+            <div class="loading-dots">
+              <span></span><span></span><span></span>
+            </div>
+            <p class="loading-text">AI 正在生成评语，请稍候...</p>
+          </div>
+
+          <!-- Review Result -->
+          <div class="result-box" id="reviewResult">
+            <div class="result-content" id="reviewResultContent"></div>
+            <div class="result-actions">
+              <button class="btn btn-primary btn-sm" id="reviewCopyBtn">📋 复制评语</button>
+              <button class="btn btn-secondary btn-sm" id="reviewRegenerateBtn">🔄 重新生成</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Tab 4: 设置 ===== -->
+    <section class="tab-section" id="tab-settings">
+      <div class="section-header">
+        <h2>⚙️ 设置</h2>
+        <p>配置 AI 接口和管理数据</p>
+      </div>
+
+      <!-- AI Config -->
+      <div class="card">
+        <div class="card-title"><span class="icon">🤖</span> AI 接口配置</div>
+
+        <div class="form-group">
+          <label class="form-label">API Base URL</label>
+          <input type="url" class="form-input" id="settingsBaseUrl" placeholder="https://api.openai.com/v1">
+          <div class="form-hint">支持 OpenAI、DeepSeek、通义千问等兼容接口</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">API Key</label>
+          <div class="password-wrapper">
+            <input type="password" class="form-input" id="settingsApiKey" placeholder="sk-...">
+            <button type="button" class="password-toggle" id="toggleApiKey" title="显示/隐藏">👁</button>
+          </div>
+          <div class="form-hint">密钥仅保存在本地浏览器中，不会上传到任何服务器</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">模型名称</label>
+          <input type="text" class="form-input" id="settingsModel" placeholder="如：gpt-3.5-turbo / deepseek-chat / qwen-turbo">
+        </div>
+
+        <div class="btn-group">
+          <button class="btn btn-primary" id="saveSettingsBtn">💾 保存配置</button>
+          <button class="btn btn-outline" id="testConnectionBtn">🔗 测试连接</button>
+        </div>
+      </div>
+
+      <!-- Class Info -->
+      <div class="card">
+        <div class="card-title"><span class="icon">🏫</span> 班级信息</div>
+        <div class="form-group">
+          <label class="form-label">默认班级名称</label>
+          <input type="text" class="form-input" id="settingsClassName" placeholder="如：三年级2班">
+          <div class="form-hint">设置后会自动填充到家校沟通的班级信息中</div>
+        </div>
+      </div>
+
+      <!-- Data Management -->
+      <div class="card">
+        <div class="card-title"><span class="icon">💾</span> 数据管理</div>
+        <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: var(--spacing-md);">
+          数据保存在浏览器本地，建议定期导出备份。
+        </p>
+        <div class="btn-group">
+          <button class="btn btn-primary" id="exportDataBtn">📥 导出数据</button>
+          <button class="btn btn-outline" id="importDataBtn">📤 导入数据</button>
+          <button class="btn btn-danger" id="clearDataBtn">🗑️ 清除数据</button>
+        </div>
+        <input type="file" id="importFileInput" accept=".json" style="display: none;">
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== Toast Container ========== -->
+  <div id="toast-container"></div>
+
+  <!-- ========== Confirm Modal ========== -->
+  <div class="modal-overlay" id="confirmModal">
+    <div class="modal-box">
+      <div class="modal-title" id="modalTitle">确认操作</div>
+      <div class="modal-message" id="modalMessage">确定要执行此操作吗？</div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="modalCancelBtn">取消</button>
+        <button class="btn btn-danger" id="modalConfirmBtn">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== Scripts ========== -->
+  <!-- SheetJS for Excel parsing -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
